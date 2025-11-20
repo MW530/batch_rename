@@ -9,62 +9,83 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="876.0" prefWidth="1292.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.UIController">
+<Pane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="876.0" prefWidth="1292.0" styleClass="root" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.UIController">
    <children>
-      <Pane layoutX="6.0" layoutY="8.0" prefHeight="856.0" prefWidth="288.0" style="-fx-background-color: #cff;">
+      <!-- 左侧面板 - 数据源选择 -->
+      <Pane layoutX="6.0" layoutY="8.0" prefHeight="856.0" prefWidth="288.0" styleClass="data-source-pane">
          <children>
-            <TextField id="chartTF" fx:id="chartTF" layoutX="29.0" layoutY="46.0" onMouseClicked="#chartChoose" prefHeight="35.0" prefWidth="227.0" />
+            <TextField id="chartTF" fx:id="chartTF" layoutX="29.0" layoutY="46.0" onMouseClicked="#selectDataFile" prefHeight="35.0" prefWidth="227.0" promptText="点击选择Excel或TXT文件" />
             <ChoiceBox id="chartColCB" fx:id="chartColCB" layoutX="29.0" layoutY="134.0" prefHeight="35.0" prefWidth="227.0">
                <opaqueInsets>
                   <Insets />
-               </opaqueInsets></ChoiceBox>
+               </opaqueInsets>
+            </ChoiceBox>
             <ListView id="chartList" fx:id="chartList" layoutX="29.0" layoutY="188.0" prefHeight="649.0" prefWidth="227.0" />
-            <Label layoutX="29.0" layoutY="14.0" prefHeight="28.0" prefWidth="123.0" text="表格/文本路径选择" />
+            <Label layoutX="29.0" layoutY="14.0" prefHeight="28.0" prefWidth="200.0" text="表格/文本路径选择" />
             <Label layoutX="29.0" layoutY="104.0" text="表格列选择（仅Excel有效）" />
+            <ProgressBar fx:id="dataLoadProgress" layoutX="29.0" layoutY="845.0" prefWidth="227.0" visible="false" />
          </children>
       </Pane>
-      <Pane layoutX="298.0" layoutY="7.0" prefHeight="838.0" prefWidth="803.0" style="-fx-background-color: #9cf;">
+      
+      <!-- 中间面板 - 文件选择 -->
+      <Pane layoutX="298.0" layoutY="7.0" prefHeight="838.0" prefWidth="803.0" styleClass="file-selection-pane">
          <children>
             <Pane layoutX="14.0" layoutY="13.0" prefHeight="813.0" prefWidth="296.0">
                <children>
-                  <TextField id="FilePathTF" fx:id="FilePathTF" layoutX="21.0" layoutY="70.0" onMouseClicked="#chooseFolder" prefHeight="35.0" prefWidth="249.0" />
+                  <TextField id="FilePathTF" fx:id="FilePathTF" layoutX="21.0" layoutY="70.0" onMouseClicked="#selectTargetFolder" prefHeight="35.0" prefWidth="249.0" promptText="点击选择目标文件夹" />
                   <ListView id="FileListView" fx:id="FileListView" layoutX="21.0" layoutY="125.0" prefHeight="676.0" prefWidth="249.0" />
                   <Label layoutX="21.0" layoutY="33.0" text="需重命名的文件夹选择" />
+                  <Label fx:id="fileCountLabel" layoutX="21.0" layoutY="105.0" text="文件数量: 0" />
                </children>
             </Pane>
             <Pane layoutX="319.0" layoutY="16.0" prefHeight="813.0" prefWidth="470.0">
                <children>
                   <WebView id="FilePreview" fx:id="FilePreview" layoutX="8.0" layoutY="51.0" prefHeight="750.0" prefWidth="453.0" />
                   <Label layoutX="22.0" layoutY="23.0" text="文件预览界面" />
+                  <Button fx:id="previewBtn" layoutX="370.0" layoutY="20.0" mnemonicParsing="false" onMouseClicked="#togglePreview" prefHeight="25.0" prefWidth="90.0" text="切换预览" />
                </children>
             </Pane>
-         </children></Pane>
-      <Pane layoutX="1113.0" layoutY="11.0" prefHeight="838.0" prefWidth="159.0" style="-fx-background-color: ffffcc;">
+         </children>
+      </Pane>
+      
+      <!-- 右侧面板 - 操作控制 -->
+      <Pane layoutX="1113.0" layoutY="11.0" prefHeight="838.0" prefWidth="159.0" styleClass="operation-pane">
          <children>
-            <Button id="submitB" fx:id="submitB" layoutX="22.0" layoutY="222.0" mnemonicParsing="false" onAction="#submit" prefHeight="35.0" prefWidth="113.0" text="确认" />
-            <TextField id="PrefexTF" fx:id="PrefexTF" layoutX="11.0" layoutY="160.0" prefHeight="35.0" prefWidth="134.0" />
+            <Button id="submitB" fx:id="submitB" layoutX="22.0" layoutY="222.0" mnemonicParsing="false" onAction="#performRename" prefHeight="35.0" prefWidth="113.0" text="执行重命名" />
+            <TextField id="PrefexTF" fx:id="PrefexTF" layoutX="11.0" layoutY="160.0" prefHeight="35.0" prefWidth="134.0" promptText="输入前缀/后缀" />
             <ChoiceBox id="TypeCB" fx:id="TypeCB" layoutX="13.0" layoutY="35.0" prefHeight="35.0" prefWidth="134.0" />
-         	<Text Text="tips:" layoutX="13.0" layoutY="300">
+            <Label layoutX="19.0" layoutY="95.0" prefHeight="53.0" prefWidth="123.0" text="前缀/后缀输入" wrapText="true" />
+            <Button fx:id="previewRenameBtn" layoutX="22.0" layoutY="265.0" mnemonicParsing="false" onAction="#previewRename" prefHeight="35.0" prefWidth="113.0" text="预览重命名" />
+            <Button fx:id="undoRenameBtn" layoutX="22.0" layoutY="310.0" mnemonicParsing="false" onAction="#undoRename" prefHeight="35.0" prefWidth="113.0" text="撤销重命名" />
+            <Button fx:id="refreshBtn" layoutX="22.0" layoutY="355.0" mnemonicParsing="false" onAction="#refreshFileList" prefHeight="35.0" prefWidth="113.0" text="刷新文件列表" />
+            <Text Text="tips:" layoutX="13.0" layoutY="410" styleClass="text">
                <font>
-                  <Font name="System Bold" size="19.0" />
-               </font></Text>
-             <Text Text="1. 文件名来源可以是Excel文件（xlsx、xls、csv）,txt文档（按行分割）" layoutX="13.0" layoutY="340" wrappingWidth="130.0">
-	               <font>
-	                  <Font name="System Bold" size="14.0" />
-	               </font></Text>
-              <Text Text="2. Excel表格中尽量不要合并单元格，程序会按列读取，首行会作为表头来填充choiceBox，所以首行请一定不要有重复值！！！" layoutX="13.0" layoutY="430" wrappingWidth="130.0">
-	               <font>
-	                  <Font name="System Bold" size="14.0" />
-	               </font></Text>
-              <Text Text="3. 命名可选全部重命名，前后缀模式，其中分割符将会连接原文件名与新的文件名" layoutX="13.0" layoutY="570" wrappingWidth="130.0">
-	               <font>
-	                  <Font name="System Bold" size="14.0" />
-	               </font></Text>
-	          <Text Text="本软件由MichaelWang业余开发，免费使用，请勿商用。作者邮箱 mw530@foxmail.com" layoutX="13.0" layoutY="690" wrappingWidth="130.0">
-	               <font>
-	                  <Font name="System Bold" size="14.0" />
-	               </font></Text>
-            <Label layoutX="19.0" layoutY="95.0" prefHeight="53.0" prefWidth="123.0" text="间隔符输入（不要包含特殊字符，如/ ， .等）" wrapText="true" />
-         </children></Pane>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Text>
+            <Text Text="1. 文件名来源可以是Excel文件（xlsx、xls、csv）,txt文档（按行分割）" layoutX="13.0" layoutY="440" wrappingWidth="130.0" styleClass="text">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Text>
+            <Text Text="2. Excel表格中尽量不要合并单元格，程序会按列读取，首行会作为表头来填充choiceBox，所以首行请一定不要有重复值！！！" layoutX="13.0" layoutY="490" wrappingWidth="130.0" styleClass="text">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Text>
+            <Text Text="3. 命名可选全部重命名，前后缀模式，其中分割符将会连接原文件名与新的文件名" layoutX="13.0" layoutY="560" wrappingWidth="130.0" styleClass="text">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Text>
+            <Text Text="本软件由MichaelWang业余开发，免费使用，请勿商用。作者邮箱 mw530@foxmail.com" layoutX="13.0" layoutY="630" wrappingWidth="130.0" styleClass="text">
+               <font>
+                  <Font size="10.0" />
+               </font>
+            </Text>
+            <ProgressBar fx:id="renameProgress" layoutX="11.0" layoutY="780.0" prefWidth="134.0" visible="false" />
+            <Label fx:id="progressLabel" layoutX="11.0" layoutY="800.0" prefHeight="18.0" prefWidth="134.0" text="准备就绪" />
+         </children>
+      </Pane>
    </children>
 </Pane>
