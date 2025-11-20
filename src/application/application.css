@@ -1,1 +1,205 @@
-/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+/* 主界面样式 */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #e6f3ff, #cceeff);
+}
+
+/* 主容器样式 */
+.main-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: #87CEEB;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+/* 左侧面板 - 数据源选择 */
+.data-source-pane {
+    -fx-background-color: linear-gradient(to bottom, #e6f7ff, #b3e0ff);
+    -fx-border-color: #4682b4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: drop-shadow(radius 5px color rgba(0,0,0,0.2));
+}
+
+/* 中间面板 - 文件选择 */
+.file-selection-pane {
+    -fx-background-color: linear-gradient(to bottom, #d9f0ff, #a0d8ff);
+    -fx-border-color: #4682b4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: drop-shadow(radius 5px color rgba(0,0,0,0.2));
+}
+
+/* 右侧面板 - 操作控制 */
+.operation-pane {
+    -fx-background-color: linear-gradient(to bottom, #ffffe0, #ffffb3);
+    -fx-border-color: #d4af37;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: drop-shadow(radius 5px color rgba(0,0,0,0.2));
+}
+
+/* 标签样式 */
+.label {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* 文本框样式 */
+.text-field {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 12px;
+    -fx-background-color: white;
+    -fx-border-color: #87CEEB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 5px;
+    -fx-prompt-text-fill: #95a5a6;
+}
+
+.text-field:focused {
+    -fx-border-color: #3498db;
+    -fx-border-width: 2px;
+}
+
+/* 选择框样式 */
+.choice-box {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 12px;
+    -fx-background-color: white;
+    -fx-border-color: #87CEEB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+.choice-box .label {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 12px;
+}
+
+.choice-box .arrow-button {
+    -fx-background-color: #e0f7fa;
+}
+
+.choice-box .arrow {
+    -fx-background-color: #3498db;
+}
+
+/* 按钮样式 */
+.button {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: linear-gradient(to bottom, #3498db, #2980b9);
+    -fx-border-color: #2980b9;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+    -fx-effect: drop-shadow(radius 3px color rgba(0,0,0,0.3));
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #3ca0e6, #2c8bc9);
+    -fx-effect: drop-shadow(radius 5px color rgba(0,0,0,0.4));
+}
+
+.button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #2980b9, #1c5a85);
+}
+
+/* 列表视图样式 */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #87CEEB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+.list-view .list-cell {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #2c3e50;
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: #d4f0ff;
+    -fx-text-fill: #2980b9;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: #e6f7ff;
+}
+
+/* WebView样式 */
+.web-view {
+    -fx-border-color: #87CEEB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+/* 提示文本样式 */
+.text {
+    -fx-font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    -fx-font-size: 11px;
+    -fx-fill: #2c3e50;
+    -fx-line-spacing: 1.2;
+}
+
+/* 滚动条样式 */
+.scroll-bar:vertical {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #bdc3c7;
+    -fx-border-color: #95a5a6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #95a5a6;
+}
+
+/* 进度条样式 */
+.progress-bar {
+    -fx-progress-color: #3498db;
+    -fx-background-color: #ecf0f1;
+}
+
+.progress-bar .track {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1px;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+}
